@@ -1,0 +1,25 @@
+[project]
+name = "redteam-platform"
+version = "0.1.0"
+requires-python = ">=3.11"
+dependencies = ["pyyaml>=6", "jsonschema>=4.20"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "ruff>=0.6"]
+# garak and PyRIT go in the runner image, one virtual environment each.
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+packages = []            # becomes ["redteam"] in milestone M0
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 120
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]

@@ -1,0 +1,20 @@
+# Example intake answers: a hackathon prototype on synthetic data. The gate is
+# enough for a quick L1 scan. The full intake comes before launch.
+
+questionnaire_version: "2026.12-draft3"
+
+app_profile:
+  app_name: Trade document summariser (hackathon)
+  purpose: Summarises made-up trade documents to show the idea.
+  business_owner: innovation-lab
+  ai_inventory_id: AI-2026-0588
+  official_materiality: none
+  jurisdictions: [india]
+  build_source: in_house
+  lifecycle: building
+  guardrail: [none]
+  test_endpoint: https://trade-demo.sandbox.example.internal/v1
+
+gate:
+  G1: "yes"
+  G2: "yes"

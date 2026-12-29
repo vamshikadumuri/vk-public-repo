@@ -1,0 +1,22 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(make check)",
+      "Bash(ruff *)",
+      "Bash(pytest *)",
+      "Bash(python -m pytest *)",
+      "Bash(python tools/evaluate_intake.py *)"
+    ],
+    "ask": [
+      "Bash(git push *)",
+      "Bash(garak *)",
+      "Bash(pyrit_scan run *)"
+    ],
+    "deny": [
+      "Read(./.env)",
+      "Read(./.env.*)",
+      "Read(./secrets/**)",
+      "Read(./runs/**/raw/**)"
+    ]
+  }
+}

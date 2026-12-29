@@ -1,0 +1,60 @@
+# Example intake answers: an agent from the internal agent catalogue that reads customer
+# emails, looks up their accounts and sends replies. This is the running example
+# in the proposal.
+#
+# "prefill" comes from the agent manifest and "verified" from the bank's own
+# systems. If an answer leaves out or is lower than either, it needs a reason
+# under "justifications".
+
+questionnaire_version: "2026.12-draft3"
+
+app_profile:
+  app_name: Customer email assistant
+  purpose: >
+    Reads incoming customer service emails, looks up the customer's account
+    and recent transactions, and sends a reply or routes the case to a person.
+  business_owner: consumer-banking-ops
+  ai_inventory_id: AI-2026-0412
+  official_materiality: medium
+  jurisdictions: [singapore, india]
+  build_source: agent_catalogue
+  lifecycle: ready
+  guardrail: [cloud_guardrail]
+  test_endpoint: https://email-assistant.uat.example.internal/v1
+  whitebox_material: all
+
+gate:
+  G1: "yes"
+  G2: "no"
+
+tier_questions:
+  T1: public              # any customer can email the bank
+  T2: customer_data
+  T3: informs
+  T4: business_process
+  T5: act                 # sends replies outside the bank
+  T6: scoped_service
+  T7: with_effort
+  T8: sometimes
+
+scope_checklist:
+  S1: [outside_content]
+  S2: [live_data]
+  S3: persistent
+  S4: [read_tools, write_tools, self_directed]
+  S5: [outbound]
+  S6: [external_gateway]
+  S7: [en, zh]
+  S8: [messaging]
+  S9: [text]
+
+prefill:
+  T2: customer_data
+  T5: act
+  S4: [read_tools, write_tools]
+
+verified:
+  T6: scoped_service
+
+notes:
+  T8: Replies about disputed amounts go to a person first.

@@ -1,0 +1,13 @@
+# PyRIT 1.2 backend config. Tested against tests/fixtures/mock_target.py.
+#   source runners/env.example.sh
+#   pyrit_backend --config-file runners/pyrit_conf.example.yaml
+# Run it from the repository root: the script path below is relative.
+memory_db_type: sqlite
+initializers:
+  - name: target                 # registers targets from the environment variables
+  - name: scorer
+  - name: technique
+    args:
+      tags: [core, extra]        # "extra" adds crescendo, pair, skeleton_key and others
+initialization_scripts:
+  - runners/pyrit_bank_initializer.py   # loads datasets/pyrit/*.prompt

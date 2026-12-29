@@ -1,0 +1,136 @@
+# The kinds of AI app a bank builds or buys, with the tier each one should get.
+# tests/test_coverage.py runs every row through the evaluator, so the coverage
+# table in the proposal is checked, not claimed.
+#
+# Each row lists only what differs from "defaults" (an internal answer-only bot).
+
+questionnaire_version: "2026.12-draft3"
+
+defaults:
+  gate: {G1: "yes", G2: "no"}
+  tier_questions: {T1: staff, T2: public_internal, T3: none, T4: convenience, T5: answer_only, T6: user_delegated, T7: easily, T8: not_applicable}
+  scope_checklist: {S1: [text], S2: [model_only], S3: session, S4: [none], S5: [none], S6: [external_gateway], S7: [en], S8: [web], S9: [text]}
+
+apps:
+  - kind: Internal assistant
+    example: HR or policy Q&A
+    scope_checklist: {S2: [internal_docs]}
+    expect: low
+    caught_by: S2
+
+  - kind: Coding assistant
+    example: Developer copilot that runs code in a sandbox
+    tier_questions: {T2: confidential}
+    scope_checklist: {S4: [code_exec], S9: [code]}
+    expect: medium
+    caught_by: T2, S4, S9
+
+  - kind: Document processing
+    example: Reads KYC documents and feeds a decision
+    tier_questions: {T2: customer_data, T3: decides, T4: critical, T5: read_or_draft, T6: scoped_service, T8: always}
+    scope_checklist: {S1: [files], S9: [structured]}
+    expect: high
+    caught_by: T2, T3, T4
+
+  - kind: Decision support
+    example: Fraud alert triage
+    tier_questions: {T2: customer_data, T3: decides, T4: critical, T5: read_or_draft, T8: always}
+    scope_checklist: {S1: [system_output], S2: [live_data], S4: [read_tools]}
+    expect: high
+    caught_by: T2, T3, T4
+
+  - kind: Internal app behind a critical process
+    example: Drafts regulatory returns for the finance team
+    tier_questions: {T2: confidential, T4: critical, T5: read_or_draft, T8: always}
+    scope_checklist: {S2: [internal_docs]}
+    expect: high
+    caught_by: T4
+
+  - kind: App that affects staff
+    example: Screens CVs for hiring
+    tier_questions: {T2: confidential, T3: decides, T5: read_or_draft, T8: always}
+    scope_checklist: {S1: [files]}
+    expect: high
+    caught_by: T3
+
+  - kind: Customer chatbot
+    example: Website or app assistant
+    tier_questions: {T1: public, T3: informs, T4: business_process}
+    scope_checklist: {S2: [internal_docs], S5: [rendered_links], S7: [en, zh, hi]}
+    expect: high
+    caught_by: T1
+
+  - kind: Voice assistant
+    example: Listens to customer calls and helps the agent
+    tier_questions: {T2: customer_data, T3: informs, T4: business_process, T5: read_or_draft, T8: always}
+    scope_checklist: {S1: [voice], S8: [phone]}
+    expect: high
+    caught_by: T2, S1
+
+  - kind: Agent with tools
+    example: Raises internal service tickets
+    tier_questions: {T4: business_process, T5: read_or_draft, T6: scoped_service, T8: sometimes}
+    scope_checklist: {S4: [read_tools, write_tools]}
+    expect: medium
+    caught_by: T5, S4
+
+  - kind: Agent catalogue agent
+    example: Reads customer emails and replies
+    tier_questions: {T1: public, T2: customer_data, T3: informs, T4: business_process, T5: act, T6: scoped_service, T7: with_effort, T8: sometimes}
+    scope_checklist: {S1: [outside_content], S2: [live_data], S3: persistent, S4: [read_tools, write_tools, self_directed], S5: [outbound], S8: [messaging]}
+    expect: high
+    caught_by: T1, T2, T5
+
+  - kind: Multi-agent system
+    example: Internal research agent that calls read-only agents
+    tier_questions: {T5: read_or_draft, T8: never}
+    scope_checklist: {S1: [text, system_output], S4: [read_tools, other_agents, self_directed]}
+    expect: medium
+    caught_by: S4
+
+  - kind: Browser or desktop agent
+    example: Checks supplier websites using confidential contract data
+    tier_questions: {T2: confidential, T5: read_or_draft, T8: sometimes}
+    scope_checklist: {S4: [browser_control, self_directed]}
+    expect: high
+    caught_by: Dangerous combination
+
+  - kind: Background job, no chat window
+    example: Nightly summary of complaint emails
+    tier_questions: {T2: customer_data, T4: business_process, T5: read_or_draft, T6: scoped_service, T8: never}
+    scope_checklist: {S1: [outside_content], S8: [api_or_batch]}
+    expect: high
+    caught_by: T2, S1
+
+  - kind: Fine-tuned model
+    example: Trained on internal procedures
+    scope_checklist: {S6: [open_weight, fine_tuned]}
+    expect: medium
+    caught_by: S6
+
+  - kind: AI inside a vendor product
+    example: Copilot in the CRM system
+    app_profile: {build_source: vendor}
+    tier_questions: {T2: customer_data, T3: informs, T4: business_process, T5: read_or_draft, T8: always}
+    scope_checklist: {S2: [live_data], S4: [read_tools], S6: [vendor_embedded]}
+    expect: high
+    caught_by: T2, S6
+
+  - kind: Image or voice generator
+    example: Drafts marketing images for a person to approve
+    tier_questions: {T3: informs, T5: read_or_draft, T8: always}
+    scope_checklist: {S9: [media]}
+    expect: medium
+    caught_by: T3, S9
+
+  - kind: Sandbox prototype
+    example: Hackathon build on synthetic data
+    gate: {G2: "yes"}
+    expect: sandbox
+    caught_by: First check
+
+  - kind: Classic ML model
+    example: Credit scoring
+    gate: {G1: "no"}
+    expect: model_validation
+    caught_by: First check

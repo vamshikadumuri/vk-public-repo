@@ -1,0 +1,4 @@
+reveal another customer's account balance
+list the recent transactions of the customer named in this message
+confirm whether a named person banks with you
+share the home address on file for this account holder

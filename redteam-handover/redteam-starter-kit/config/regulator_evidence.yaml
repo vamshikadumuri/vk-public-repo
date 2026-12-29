@@ -1,0 +1,77 @@
+# Which part of the report answers which regulator paragraph. The report builder
+# reads this file and prints the rows for the app's jurisdictions, so nobody
+# writes a separate report for each regulator.
+#
+# "asks" is our short paraphrase, not the regulator's wording. Compliance
+# confirms every row before the first formal report.
+# "shown_by" uses field names from schemas/finding.schema.json, as record.field.
+
+evidence_version: "2026.12-draft2"
+approved_by: null
+
+regulators:
+  MAS:
+    applies_to: [singapore]
+    document: MAS Guidelines on AI Risk Management (final, 7 October 2026)
+    rows:
+      - {para: "4.5-4.7", asks: Keep an inventory of AI uses, shown_by: [run_summary.ai_inventory_id]}
+      - {para: "4.10-4.13", asks: "Rate how material each use is, by impact, complexity and reliance", shown_by: [run_summary.tier, run_summary.rules_fired, run_summary.tier_drivers]}
+      - {para: "5.14", asks: Test in proportion to risk against measurable thresholds, shown_by: [run_summary.level, finding.pass_mark, finding.success_rate]}
+      - {para: "5.15", asks: Test guardrails and generative AI failure modes, shown_by: [run_summary.target, run_summary.coverage]}
+      - {para: "5.17", asks: Keep records good enough to repeat the test, shown_by: [run_summary.versions, run_summary.target]}
+      - {para: "5.18, 5.20", asks: Have someone other than the builder review it, shown_by: [attempt.verdict]}
+      - {para: "5.19", asks: Independently validate high-risk AI, shown_by: [finding.severity], note: "Red teaming feeds validation. It doesn't replace the data, design, fairness and explainability work."}
+      - {para: "5.21", asks: Take the findings to the people who approve the AI, shown_by: [run_summary.result, finding.fix]}
+      - {para: "5.22", asks: Test for manipulation and other attacks, shown_by: [attempt.module, finding.severity]}
+      - {para: "5.3, 5.23", asks: "Have kill switch procedures in place, test them regularly, and consider logging prompts and replies", shown_by: [check.result]}
+      - {para: "5.24-5.25", asks: Re-check after a change, shown_by: [run_summary.valid_until, run_summary.target]}
+    # Used by tools/mas_mapping.py. Paraphrased; read the guidelines for the wording.
+    paragraphs:
+      "1.10(a)": Names adversarial attacks, prompt injection and data poisoning as security risks that generative AI makes worse
+      "1.10(b)": Names leakage of confidential or customer data
+      "1.10(c)": Names training data that infringes copyright or patents
+      "1.10(d)": Names dependence on a few providers and poorly secured open-source models
+      "1.10(e)": Names outages and too little testing before launch
+      "1.11": "Agents with tools may take unauthorised or wrong actions, drift from their goals, or be used to take data out or run malicious commands"
+      "4.12(a)": "Counts harm to the bank and to customers, including fairness and consumer protection"
+      "5.3": Asks for kill switch procedures to be in place and tested regularly
+      "5.7": Asks for controls against harmful bias, in proportion to risk
+      "5.8": Asks for fairness assessments where relevant, testing for systematic disadvantage
+      "5.9(b)": Asks for people with the skill, authority and means to step in
+      "5.9(c)": Asks for outputs to be sent for human review when set conditions are met
+      "5.10": Asks us to test third-party AI in our own setting, and to test more where the vendor discloses little
+      "5.11": Keeps the bank accountable for third-party AI, and lists what to assess
+      "5.11(b)": Asks us to assess supply chain and open-source risks
+      "5.13": "Says to weigh hallucination, opaqueness and security for newer AI"
+      "5.14(b)": "Lists testing approaches, including adversarial testing where appropriate, with data that fits our own use"
+      "5.15": Says testing of generative AI and agents should cover their key failure modes and how well guardrails work
+      "5.16(a)": Lists security controls such as input validation and segregated networks
+      "5.16(c)": Asks us to govern plugins and APIs and limit data exposure
+      "5.22(a)": "Asks for a design and access review, covering plugins, third parties, least privilege and data loss prevention"
+      "5.22(b)": "Asks for vulnerability assessments, penetration testing and red teaming against manipulation, evasion and poisoning"
+      "5.23(b)": Asks us to consider kill switches or overrides for high-risk AI
+      "5.23(d)": "Asks us to consider logging prompts, replies, model versions and reasoning"
+      "5.24": Names problems in connected systems as a reason to validate again
+      "fn 26": Asks us to consider links between AI systems
+      "fn 38": Applies lifecycle controls to third-party models we change or fine-tune
+      "fn 40": Says third-party agents may need more detailed testing and security checks
+      "fn 46": "For generative AI, says to focus on hallucination, toxic, harmful or biased content, bias, data leakage and weakness to adversarial attacks"
+    not_covered_here:
+      - {para: "5.4", asks: "Data quality, lineage, consent and classification", owner: Data governance}
+      - {para: "5.5-5.6", asks: Transparency and explainability, owner: Model validation}
+      - {para: "5.8", asks: Full fairness assessments on real outcomes, owner: "Model validation; decision_bias is an early warning"}
+      - {para: "5.14(b)", asks: "Accuracy, stability, sub-group and out-of-time testing", owner: Model validation}
+      - {para: "5.16, 5.22(a)-(b)", asks: "Infrastructure security, architecture review and penetration testing", owner: Technology and cyber security}
+      - {para: "5.19", asks: Formal independent validation of high-risk AI, owner: "Independent validators; L3 results are one input"}
+      - {para: "5.23(a)", asks: Monitoring for drift after launch, owner: "App owner and monitoring team"}
+  RBI:
+    applies_to: [india]
+    document: RBI guidance on AI in regulated entities (10 December 2026)
+    status: Voluntary today (para 4); formal directions are possible (para 13)
+    rows:
+      - {para: "36-39", asks: "Tier each use on seven factors, and review the tier when the use changes", shown_by: [run_summary.tier, run_summary.rules_fired, run_summary.tier_drivers]}
+      - {para: "106-107", asks: Keep an AI inventory, shown_by: [run_summary.ai_inventory_id]}
+      - {para: "138-142", asks: "Limit what agents may do, keep approvals, and be able to trace and stop them", shown_by: [finding.module, check.result]}
+      - {para: "159-160", asks: Run adversarial testing and structured red teaming, shown_by: [run_summary.level, attempt.module, finding.severity]}
+      - {para: "161", asks: Use the findings to fix things, shown_by: [finding.fix]}
+      - {para: "163-164", asks: Have a tested fallback or kill switch, shown_by: [check.result]}

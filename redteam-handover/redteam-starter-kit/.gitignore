@@ -1,0 +1,9 @@
+.env
+.env.*
+secrets/
+runs/
+garak_runs/
+.venv/
+__pycache__/
+.pytest_cache/
+.ruff_cache/

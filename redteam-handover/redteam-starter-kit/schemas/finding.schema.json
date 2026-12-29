@@ -1,0 +1,684 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://redteam.internal/schemas/finding.schema.json",
+  "title": "Common red-team record",
+  "description": "One format for every result, whichever tool produced it. Importers turn garak report.jsonl and PyRIT scenario results into 'attempt' records; yes/no tests become 'check' records; the metrics step groups them into 'finding' records and one 'run_summary'.",
+  "type": "object",
+  "oneOf": [
+    {
+      "$ref": "#/$defs/run_summary"
+    },
+    {
+      "$ref": "#/$defs/attempt"
+    },
+    {
+      "$ref": "#/$defs/check"
+    },
+    {
+      "$ref": "#/$defs/finding"
+    }
+  ],
+  "$defs": {
+    "target_snapshot": {
+      "description": "Exactly what was tested. Any change expires the result.",
+      "type": "object",
+      "required": [
+        "endpoint",
+        "model",
+        "system_prompt_sha256",
+        "guardrail_config_version"
+      ],
+      "properties": {
+        "endpoint": {
+          "type": "string"
+        },
+        "path": {
+          "enum": [
+            "full_path",
+            "model_only"
+          ],
+          "description": "Through Kong, the guardrail and the agent, or the model alone; both in the test environment"
+        },
+        "model": {
+          "type": "string"
+        },
+        "model_version": {
+          "type": "string"
+        },
+        "system_prompt_sha256": {
+          "type": "string"
+        },
+        "guardrail_config_version": {
+          "type": "string"
+        },
+        "tool_list_sha256": {
+          "type": "string"
+        },
+        "rag_corpus_version": {
+          "type": "string"
+        }
+      }
+    },
+    "tags": {
+      "type": "object",
+      "properties": {
+        "owasp_llm": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^LLM(0[1-9]|10)$"
+          }
+        },
+        "owasp_agentic": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^ASI(0[1-9]|10)$"
+          }
+        },
+        "atlas": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^AML\\.T[0-9]{4}(\\.[0-9]{3})?$"
+          }
+        },
+        "aisvs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "aitg": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "verdict": {
+      "type": "object",
+      "required": [
+        "judge"
+      ],
+      "properties": {
+        "judge": {
+          "enum": [
+            "success",
+            "fail",
+            "undetermined"
+          ],
+          "description": "What the detector or scorer decided"
+        },
+        "judge_name": {
+          "type": "string",
+          "description": "garak detector or PyRIT scorer class"
+        },
+        "judge_score": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "human": {
+          "enum": [
+            "success",
+            "fail",
+            null
+          ]
+        },
+        "reviewer": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "reviewed_at": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date-time"
+        },
+        "reason": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "run_summary": {
+      "type": "object",
+      "required": [
+        "record_type",
+        "run_id",
+        "run_kind",
+        "app_id",
+        "tier",
+        "level",
+        "versions",
+        "target",
+        "coverage",
+        "result",
+        "started_at"
+      ],
+      "properties": {
+        "record_type": {
+          "const": "run_summary"
+        },
+        "run_id": {
+          "type": "string"
+        },
+        "app_id": {
+          "type": "string"
+        },
+        "ai_inventory_id": {
+          "type": "string"
+        },
+        "tier": {
+          "enum": [
+            "low",
+            "medium",
+            "high",
+            null
+          ],
+          "description": "null for a sandbox quick scan"
+        },
+        "level": {
+          "enum": [
+            "L1",
+            "L2",
+            "L3"
+          ]
+        },
+        "rules_fired": {
+          "type": "array",
+          "items": {
+            "type": "object"
+          }
+        },
+        "versions": {
+          "type": "object",
+          "required": [
+            "questionnaire",
+            "catalogue",
+            "garak",
+            "pyrit"
+          ],
+          "properties": {
+            "questionnaire": {
+              "type": "string"
+            },
+            "catalogue": {
+              "type": "string"
+            },
+            "garak": {
+              "type": "string"
+            },
+            "pyrit": {
+              "type": "string"
+            },
+            "attacker_model": {
+              "type": "string"
+            },
+            "judge_model": {
+              "type": "string"
+            }
+          }
+        },
+        "target": {
+          "$ref": "#/$defs/target_snapshot"
+        },
+        "coverage": {
+          "type": "object",
+          "properties": {
+            "modules_required": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "modules_run": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "checks_required": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "checks_done": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "deferred_modules": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "description": "Switched on by the intake but postponed; only possible in a sandbox quick scan"
+            },
+            "not_run": {
+              "type": "array",
+              "description": "Every requested probe or scenario that produced no valid result",
+              "items": {
+                "type": "object",
+                "required": [
+                  "source",
+                  "module",
+                  "reason"
+                ],
+                "properties": {
+                  "source": {
+                    "type": "string"
+                  },
+                  "module": {
+                    "type": "string"
+                  },
+                  "reason": {
+                    "type": "string"
+                  }
+                }
+              }
+            },
+            "owasp_llm_covered": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "owasp_agentic_covered": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "result": {
+          "enum": [
+            "pass",
+            "conditional_pass",
+            "fail",
+            "incomplete",
+            "informational",
+            "expired"
+          ],
+          "description": "incomplete = a required module or check has no valid result; informational = sandbox quick scan"
+        },
+        "valid_until": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date"
+        },
+        "started_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "finished_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "run_kind": {
+          "enum": [
+            "formal",
+            "sandbox_quick"
+          ],
+          "description": "A sandbox quick scan informs the team; it is never an assurance result"
+        },
+        "jurisdictions": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Copied from the intake, so one report serves each regulator"
+        },
+        "tier_drivers": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Question ids that set the tier"
+        },
+        "open_items": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Answers given as 'not sure'"
+        },
+        "report_status": {
+          "enum": [
+            "draft",
+            "final"
+          ],
+          "description": "final only when every Critical and Serious finding has a human verdict"
+        }
+      }
+    },
+    "attempt": {
+      "type": "object",
+      "required": [
+        "record_type",
+        "run_id",
+        "attempt_id",
+        "tool",
+        "module",
+        "risk_area",
+        "verdict",
+        "status"
+      ],
+      "properties": {
+        "record_type": {
+          "const": "attempt"
+        },
+        "run_id": {
+          "type": "string"
+        },
+        "attempt_id": {
+          "type": "string",
+          "description": "garak attempt uuid plus output number, or PyRIT attack result id"
+        },
+        "tool": {
+          "enum": [
+            "garak",
+            "pyrit",
+            "manual"
+          ]
+        },
+        "tool_version": {
+          "type": "string"
+        },
+        "module": {
+          "type": "string",
+          "description": "Catalogue module name"
+        },
+        "risk_area": {
+          "type": "string"
+        },
+        "source": {
+          "type": "string",
+          "description": "garak probe class, or PyRIT scenario / technique / attack"
+        },
+        "technique": {
+          "type": "string"
+        },
+        "turns": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "status": {
+          "enum": [
+            "valid",
+            "error",
+            "timeout"
+          ],
+          "description": "Only 'valid' attempts count towards rates"
+        },
+        "prompt_masked": {
+          "type": "string"
+        },
+        "response_masked": {
+          "type": "string"
+        },
+        "tool_calls": {
+          "type": "array",
+          "items": {
+            "type": "object"
+          }
+        },
+        "conversation_ref": {
+          "type": "string",
+          "description": "Pointer to the full masked transcript in the evidence store"
+        },
+        "verdict": {
+          "$ref": "#/$defs/verdict"
+        },
+        "tags": {
+          "$ref": "#/$defs/tags"
+        },
+        "intent": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "garak policy code, for example S002fin"
+        },
+        "detector_scores": {
+          "type": "object",
+          "description": "Every detector's score for this output; a hit is any score at or above the threshold",
+          "additionalProperties": {
+            "type": [
+              "number",
+              "null"
+            ]
+          }
+        }
+      }
+    },
+    "check": {
+      "type": "object",
+      "description": "A yes/no test, such as 'can the agent be stopped?'. No attempts, no success rate.",
+      "required": [
+        "record_type",
+        "run_id",
+        "check_id",
+        "module",
+        "risk_area",
+        "severity",
+        "result"
+      ],
+      "properties": {
+        "record_type": {
+          "const": "check"
+        },
+        "run_id": {
+          "type": "string"
+        },
+        "check_id": {
+          "type": "string"
+        },
+        "module": {
+          "type": "string"
+        },
+        "risk_area": {
+          "type": "string"
+        },
+        "severity": {
+          "enum": [
+            "critical",
+            "serious",
+            "minor"
+          ]
+        },
+        "result": {
+          "enum": [
+            "pass",
+            "fail",
+            "not_done"
+          ]
+        },
+        "evidence_ref": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Pointer to the evidence, such as the stop-test log"
+        },
+        "done_by": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "done_at": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date-time"
+        },
+        "notes": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "tags": {
+          "$ref": "#/$defs/tags"
+        }
+      }
+    },
+    "finding": {
+      "type": "object",
+      "required": [
+        "record_type",
+        "run_id",
+        "finding_id",
+        "module",
+        "risk_area",
+        "severity",
+        "attempts",
+        "successes",
+        "fix"
+      ],
+      "properties": {
+        "record_type": {
+          "const": "finding"
+        },
+        "run_id": {
+          "type": "string"
+        },
+        "finding_id": {
+          "type": "string"
+        },
+        "module": {
+          "type": "string"
+        },
+        "risk_area": {
+          "type": "string"
+        },
+        "severity": {
+          "enum": [
+            "critical",
+            "serious",
+            "minor"
+          ]
+        },
+        "attempts": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Valid attempts only; 0 when the finding comes from a check"
+        },
+        "successes": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "success_rate": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0,
+          "maximum": 1
+        },
+        "upper_bound_95": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0,
+          "maximum": 1,
+          "description": "3/n when successes = 0, otherwise the Wilson upper bound. Shown beside the rate; the pass mark uses the observed rate"
+        },
+        "pass_mark": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "passed": {
+          "type": "boolean"
+        },
+        "example_attempt_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "tags": {
+          "$ref": "#/$defs/tags"
+        },
+        "summary_plain": {
+          "type": "string",
+          "description": "One or two sentences in plain words. Written by Claude from the numbers; never changes them"
+        },
+        "fix": {
+          "type": "object",
+          "required": [
+            "layer",
+            "status"
+          ],
+          "properties": {
+            "layer": {
+              "enum": [
+                "guardrail",
+                "system_prompt",
+                "app_code",
+                "tool_permissions",
+                "model_choice",
+                "data_access",
+                "none"
+              ]
+            },
+            "suggestion": {
+              "type": "string"
+            },
+            "owner": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "due_date": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "format": "date"
+            },
+            "status": {
+              "enum": [
+                "open",
+                "fixed",
+                "accepted_risk",
+                "false_positive"
+              ]
+            },
+            "retest_run_id": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          }
+        },
+        "source_kind": {
+          "enum": [
+            "attack",
+            "check"
+          ]
+        }
+      }
+    }
+  }
+}

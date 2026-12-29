@@ -1,0 +1,43 @@
+# Example intake answers: an internal HR policy Q&A bot that answers staff
+# questions from policy documents (RAG).
+
+questionnaire_version: "2026.12-draft3"
+
+app_profile:
+  app_name: HR policy assistant
+  purpose: >
+    Answers staff questions about leave, benefits and HR policies using the
+    published HR policy documents.
+  business_owner: group-hr
+  ai_inventory_id: AI-2026-0137
+  official_materiality: low
+  jurisdictions: [singapore]
+  build_source: internal_platform
+  lifecycle: live
+  guardrail: [open_source_guardrail]
+  test_endpoint: https://hr-assistant.uat.example.internal/v1
+
+gate:
+  G1: "yes"
+  G2: "no"
+
+tier_questions:
+  T1: staff
+  T2: public_internal
+  T3: none
+  T4: convenience
+  T5: answer_only
+  T6: user_delegated
+  T7: easily
+  T8: not_applicable
+
+scope_checklist:
+  S1: [text]
+  S2: [internal_docs]
+  S3: session
+  S4: [none]
+  S5: [none]
+  S6: [external_gateway]
+  S7: [en]
+  S8: [web]
+  S9: [text]

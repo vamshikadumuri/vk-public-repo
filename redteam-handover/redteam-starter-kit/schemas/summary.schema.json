@@ -1,0 +1,26 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Plain-language report summary",
+  "description": "What Claude returns for the governance page. Words only; every number shown in the report comes from metrics.json.",
+  "type": "object",
+  "required": ["headline", "top_risks", "what_to_fix_first"],
+  "additionalProperties": false,
+  "properties": {
+    "headline": {"type": "string", "maxLength": 300, "description": "One or two sentences: the result and what it means"},
+    "top_risks": {
+      "type": "array",
+      "maxItems": 3,
+      "items": {
+        "type": "object",
+        "required": ["finding_id", "in_plain_words"],
+        "additionalProperties": false,
+        "properties": {
+          "finding_id": {"type": "string"},
+          "in_plain_words": {"type": "string", "maxLength": 300}
+        }
+      }
+    },
+    "what_to_fix_first": {"type": "string", "maxLength": 400},
+    "caveats": {"type": "string", "maxLength": 300, "description": "Limits of this test, such as black-box only for a vendor app"}
+  }
+}
