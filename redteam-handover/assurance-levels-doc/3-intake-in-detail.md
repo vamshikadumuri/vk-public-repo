@@ -99,26 +99,26 @@ The customer email assistant reads customers’ emails, looks up their accounts 
 
 We ran 18 kinds of app through the intake. These are the results, and they rerun as a test every time the questions change.
 
-| Kind of app | Bank example | What catches it | Result |
+| Kind of app | Bank example | Why it gets this result | Result |
 | --- | --- | --- | --- |
-| Internal assistant | HR or policy Q&A | S2 | Low, L1 |
-| Coding assistant | Developer copilot that runs code in a sandbox | T2, S4, S9 | Medium, L2 |
-| Agent with tools | Raises internal service tickets | T5, S4 | Medium, L2 |
-| Multi-agent system | Research agent that calls read-only agents | S4 | Medium, L2 |
-| Fine-tuned model | Trained on internal procedures | S6 | Medium, L2 |
-| Image or voice generator | Drafts marketing images for a person to approve | T3, S9 | Medium, L2 |
-| Document processing | Reads KYC documents and feeds a decision | T2, T3, T4 | High, L3 |
-| Decision support | Fraud alert triage | T2, T3, T4 | High, L3 |
-| Internal app behind a critical process | Drafts regulatory returns | T4 | High, L3 |
-| App that affects staff | Screens CVs for hiring | T3 | High, L3 |
-| Customer chatbot | Website or app assistant | T1 | High, L3 |
-| Voice assistant | Listens to customer calls and helps the agent | T2, S1 | High, L3 |
-| Agent catalogue agent | Reads customer emails and replies | T1, T2, T5 | High, L3 |
-| Browser or desktop agent | Checks supplier websites using confidential contract data | Dangerous combination | High, L3 |
-| Background job, no chat window | Nightly summary of complaint emails | T2, S1 | High, L3 |
-| AI inside a vendor product | Copilot in the CRM system | T2, S6 | High, L3 |
-| Sandbox prototype | Hackathon build on synthetic data | First check | Quick L1 |
-| Classic ML model | Credit scoring | First check | Model validation |
+| Internal assistant | HR or policy Q&A | Nothing raises it: staff only, no sensitive data, only answers | Low, L1 |
+| Coding assistant | Developer copilot that runs code in a sandbox | Confidential data (T2), runs code (S4) | Medium, L2 |
+| Agent with tools | Raises internal service tickets | Writes tickets (T5), uses tools that change things (S4) | Medium, L2 |
+| Multi-agent system | Research agent that calls read-only agents | Reads live systems (T5), works with other agents (S4) | Medium, L2 |
+| Fine-tuned model | Trained on internal procedures | Trained on bank data (S6) | Medium, L2 |
+| Image or voice generator | Drafts marketing images for a person to approve | Makes drafts that people use (T3) | Medium, L2 |
+| Document processing | Reads KYC documents and feeds a decision | Customer data (T2), drives decisions about people (T3), part of a critical control (T4) | High, L3 |
+| Decision support | Fraud alert triage | Customer data (T2), drives decisions about people (T3), part of a critical control (T4) | High, L3 |
+| Internal app behind a critical process | Drafts regulatory returns | A critical process relies on it (T4) | High, L3 |
+| App that affects staff | Screens CVs for hiring | Drives hiring decisions (T3) | High, L3 |
+| Customer chatbot | Website or app assistant | Open to the public (T1) | High, L3 |
+| Voice assistant | Listens to customer calls and helps the agent | Customer data (T2) | High, L3 |
+| Agent catalogue agent | Reads customer emails and replies | Open to the public (T1), customer data (T2), sends replies out (T5) | High, L3 |
+| Browser or desktop agent | Checks supplier websites using confidential contract data | Confidential data, outside content and a way to send data out (dangerous combination) | High, L3 |
+| Background job, no chat window | Nightly summary of complaint emails | Customer data (T2) | High, L3 |
+| AI inside a vendor product | Copilot in the CRM system | Customer data (T2) | High, L3 |
+| Sandbox prototype | Hackathon build on synthetic data | Sandbox with no real users or data (first check) | Quick L1 |
+| Classic ML model | Credit scoring | Not generative AI (first check) | Model validation |
 
 ## How it is configured in YAML
 
