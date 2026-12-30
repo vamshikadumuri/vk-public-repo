@@ -1,33 +1,33 @@
 # Garak vs PyRIT: gap report
 
-Dec 29, 2026
+29 Dec 2026
 
-The gap between Garak and PyRIT is getting smaller, but it has not closed. They still do different jobs, so we recommend using both: Garak to check everything quickly, and PyRIT to test our riskiest apps in depth.
+## Summary
 
-## Two tools, two jobs
+The gap between Garak and PyRIT narrowed in 2026, but it has not closed. Garak remains stronger for quick, broad checks. PyRIT remains stronger for detailed testing.
 
-AI red teaming means attacking our own AI apps before a real attacker does. Garak and PyRIT are free tools that help us do this.
+We recommend using both: Garak for every release, and PyRIT for higher-risk applications. Some needs fall outside both tools, and we will have to cover those ourselves.
 
-Think of our AI app as a house.
+## Background
 
-- **Garak, from NVIDIA, is the home inspector.** It works through a long checklist and gives you a report.
-- **PyRIT, from Microsoft, is a burglar you hired.** It tries a door, sees what happens, then changes its plan.
+AI red teaming means testing our own AI applications the way an attacker would, so that we can fix weaknesses first. Garak and PyRIT are two free, open-source tools that support this work.
 
-The inspector covers more ground. The burglar goes deeper. This report asks how far each one has learned the other’s job.
+- **Garak (NVIDIA)** is a scanner. It runs a large set of ready-made tests and produces a report.
+- **PyRIT (Microsoft)** is a testing framework. It helps a team design attacks that adapt to the application’s replies.
+
+In short, Garak offers breadth and PyRIT offers depth.
 
 ## What changed in 2026
 
-Each tool spent the year learning from the other.
+Each tool moved into the other’s area of strength.
 
-**Garak learned to act more like a burglar.** In May it gained attacks that unfold over several messages. It also gained a test for AI agents, which are AI apps that can take actions. In December it added a second agent test.
+**Garak added depth.** In May it introduced attacks that unfold over several messages. It also introduced a test for AI agents, which are AI applications that can take actions. A second agent test followed in December.
 
-**PyRIT learned to act more like an inspector.** During the year it gained ready-made scans and a stronger browser app. Version 1.2.1 has 13 scans modelled on Garak’s own tests, and [the next version’s docs](https://microsoft.github.io/PyRIT/latest/scanner/scanner) already list about 19.
+**PyRIT added breadth.** It introduced more ready-made scans and improved its browser application. Version 1.2.1 includes 13 scans modelled on Garak’s tests, and [the documentation for the next version](https://microsoft.github.io/PyRIT/latest/scanner/scanner) lists about 19.
 
-So the direction is clear. The next question is what still separates them.
+## Current gaps
 
-## Where the gaps are today
-
-We compared ten areas, using Garak 0.18.0 and PyRIT 1.2.1. Five gaps are still wide.
+We compared ten areas using the latest versions, Garak 0.18.0 and PyRIT 1.2.1. Five gaps are still wide: PyRIT leads in four, and Garak leads in one.
 
 | What we need | Garak | PyRIT | Ahead | Gap |
 | --- | --- | --- | --- | --- |
@@ -44,68 +44,83 @@ We compared ten areas, using Garak 0.18.0 and PyRIT 1.2.1. Five gaps are still w
 
 The last two columns are our judgement. The next two sections explain the gaps that matter most to us.
 
-## What Garak still lacks
+## Limitations of Garak
 
-The inspector has learned new tricks, but does not use them unless asked.
+Garak now includes more advanced attacks, but a standard scan does not use most of them.
 
-**Its newest attacks are switched off.** A normal Garak scan skips the main several-message attacks and both agent tests. A clean report can therefore give false comfort. We must switch these tests on ourselves, and most need a second AI model to play the attacker.
+**Advanced attacks are switched off by default.** A standard scan skips the main several-message attacks and both agent tests. A good result may therefore miss important risks. We need to switch these tests on, and most need a second AI model to act as the attacker.
 
-**It mostly tests text.** If an app reads scanned documents or takes voice calls, Garak will miss a lot.
+**Testing is mostly limited to text.** Garak has only a few image and audio tests. It gives limited coverage for applications that read scanned documents or take voice calls.
 
-**It gives people nowhere to explore.** A tester cannot chat with the app, follow a hunch and save what they find.
+**There is no workspace for manual testing.** Testers cannot chat with an application, explore an idea and save the result in one place.
 
-**Some of its labels are out of date.** Garak links results to OWASP, a well-known list of top AI risks, but uses the older version. We should update the labels before showing them to auditors.
+**Some risk labels are out of date.** Garak links its results to OWASP, a widely used list of top AI risks, but uses an older version. The labels should be updated before results are shared with auditors.
 
-## What PyRIT still lacks
+## Limitations of PyRIT
 
-The burglar is skilled, but needs more direction and leaves less paperwork.
+PyRIT is more flexible, but it needs more effort from the team.
 
-**It does not link results to regulations.** Garak tags its tests to OWASP and the EU AI Act. With PyRIT, we would do that work ourselves.
+**Results are not linked to regulations.** Garak labels its tests against OWASP and the EU AI Act. With PyRIT, we would need to do this ourselves.
 
-**It takes longer to set up.** The team has to choose what to attack, how to attack it and how to judge the result. [One hands-on review](https://app.stationx.net/articles/pyrit-microsoft) also hit install steps that were missing from the instructions.
+**Setup takes longer.** The team must choose what to test, which attacks to use and how to judge the results. [One hands-on review](https://app.stationx.net/articles/pyrit-microsoft) also reported missing steps in the installation guide.
 
-**It can cost more to run.** Many attacks use three AI models: our app, an attacker and a judge. The same reviewer estimated about three times the usage of a Garak run, but did not measure it.
+**Running costs can be higher.** Many attacks use three AI models: the application being tested, an attacker and a judge. The same reviewer estimated about three times the usage of a Garak run, but did not measure it.
 
-Each tool’s weak spots are largely the other’s strengths. That is the main reason to use both.
+The limitations of one tool are largely covered by the strengths of the other. This is the main reason to use both.
 
-## What we still have to build
+## What neither tool covers
 
-Even together, the two tools leave some work for us. This is the real in-house project.
+Some security needs remain even when both tools are used.
 
-- **A stop sign.** We found nothing in either tool that blocks a release when too many attacks succeed. We need to set that limit.
-- **One scoreboard.** The tools score results differently, so we need one shared scale.
-- **Organisation-specific tests.** Neither tool knows our products, policies or customer data rules.
-- **A link to our own controls.** Results must connect to our internal risk rules.
-- **Human review.** AI judges make mistakes. [Microsoft’s own paper](https://commandline.microsoft.com/wp-content/uploads/2026/08/PyRIT_Whitepaper_2026.pdf) says people still do most of the sorting and rating of findings.
+| Need | Why the tools do not cover it | What we would need |
+| --- | --- | --- |
+| Protecting live users | Both test applications; neither blocks attacks in real time | Separate live safeguards |
+| Checking servers, networks and access rights | Both focus on how the AI behaves | Our normal security testing |
+| Confirming what an AI agent actually did | Replies alone may not show whether an action took place | Activity logs from the application |
+| MITRE ATLAS labels | Neither tool labels its tests against this public list of attacks on AI | Our own mapping |
 
-## What we recommend
+PyRIT can check activity logs, but only if the application records them.
 
-Start with Garak, because it gives useful results sooner. Then add PyRIT where the risk is higher.
+## What we need to build
 
-| If we are testing | Use |
+Our in-house solution should connect the two tools and add the parts that are specific to our organisation.
+
+- **Release rule:** a clear limit on successful attacks, above which a release is blocked. We found no built-in option for this in either tool.
+- **Common scoring:** one severity scale, because the tools score results differently.
+- **Organisation-specific tests:** checks based on our products, policies and customer data rules.
+- **Control mapping:** a link between test results and our internal risk controls.
+- **Human review:** a process for checking findings, because AI judges make mistakes. [Microsoft’s paper](https://commandline.microsoft.com/wp-content/uploads/2026/08/PyRIT_Whitepaper_2026.pdf) notes that sorting and rating findings is still largely manual.
+
+## Recommendation
+
+We recommend starting with Garak, because it gives useful results sooner, and then adding PyRIT where the risk is higher.
+
+| What is being tested | Recommended tool |
 | --- | --- |
 | Any new release | Garak |
-| A customer chatbot | Both |
-| An AI agent that takes actions | Both, with Garak’s agent tests switched on |
-| An app that takes images, voice or documents | PyRIT for those inputs, Garak for text |
+| Customer chatbot | Both |
+| AI agent that takes actions | Both, with Garak’s agent tests switched on |
+| Application that accepts images, voice or documents | PyRIT for those inputs, Garak for text |
 
-PyRIT keeps adding Garak-style tests, so one tool may be enough some day. We should look at this again in six months.
+PyRIT continues to add Garak-style tests, so one tool may be enough in future. We suggest reviewing this decision in six months.
 
-## Try it before we commit
+## Proposed pilot
 
-A small trial will show which tool finds more real problems in our own apps.
+A small pilot will show which tool finds more real problems in our own applications.
 
-1. Pick one chatbot and one AI agent, both in a test environment.
-2. Run Garak twice: once as it comes, and once with the switched-off attacks turned on.
-3. Run PyRIT on the same two apps.
-4. Have a person check a sample of the results.
+1. Select one chatbot and one AI agent, both in a test environment.
+2. Run Garak twice: once with standard settings, and once with the advanced attacks switched on.
+3. Run PyRIT on the same two applications.
+4. Ask a reviewer to check a sample of the results.
 5. Compare real problems found, false alarms, cost and setup time.
 
-Keep the tool versions fixed during the trial. Garak’s December update switched on 30 tests and switched off 26, so scores from different versions cannot be compared fairly.
+The tool versions should stay fixed during the pilot. Garak’s December update switched on 30 tests and switched off 26, so scores from different versions cannot be compared fairly.
 
-## How sure we are
+## Confidence in these findings
 
-We are confident about what each tool contains, because we checked the published code. We have not run either tool on a live app, so we do not yet know which one finds more. The trial will answer that. The setup and cost review covers an earlier PyRIT version, 1.0.1.
+We are confident about the features listed, because we checked the published code of both tools. The “Ahead” and “Gap” ratings are our judgement.
+
+Neither tool has been run on a live application, so we do not yet know which one finds more problems. The review of PyRIT’s setup and cost covers an earlier version, 1.0.1.
 
 ## Technical details for the team
 
