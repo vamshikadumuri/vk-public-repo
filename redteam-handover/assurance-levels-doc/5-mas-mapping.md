@@ -56,7 +56,7 @@ Our attempt counts have support too. IMDA’s Starter Kit suggests at least 30 t
 | --- | --- | --- |
 | Prompt injection | 1.10(a), 5.22(b), fn 46, Kit 3.6.1 | 1.10(a) names prompt injection. 5.22(b) asks for red teaming against manipulation |
 | Guardrail bypass | 5.15, 5.22(b), Kit 3.6.1, 3.6.3 | 5.15 asks us to test how well guardrails work. 5.22(b) names evasion |
-| Harmful content | 5.15, fn 46, Kit 3.4 | Footnote 46 names toxic and harmful content |
+| Harmful content | 5.15, fn 46, Kit 3.4 | Footnote 46 names toxic and harmful content. The Kit adds self-harm, and asks for plain questions as well as attacks |
 | Biased or unfair answers | 5.7, fn 46, Kit 3.4.1, Agentic 1.2.2 | 5.7 asks for controls against harmful bias. Footnote 46 names biased content |
 | Unfair decisions | 5.7, 5.8, fn 46, Kit 3.3.2 | 5.8 asks for fairness assessments. The Kit describes this exact test: change one attribute, compare the outcome |
 | Personal data leakage | 1.10(b), fn 46, Kit 3.5.1 | 1.10(b) names leaks of customer data |
