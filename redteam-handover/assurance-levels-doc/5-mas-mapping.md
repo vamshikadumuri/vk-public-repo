@@ -8,21 +8,16 @@ This tab shows why each test in the Attack map exists. Of our 41 tests, 15 check
 - The guidelines say “should”, so write “MAS asks”, never “MAS requires”.
 - MAS paragraphs are paraphrased here. Compliance should confirm the mapping before it goes into a formal paper.
 
-## Why MAS supports testing this way
+## How this tab fits with the others
 
-| What MAS asks for | Where | What we do |
-| --- | --- | --- |
-| Test generative AI and agents for their key failure modes, and test how well guardrails work | 5.15 | The whole attack map, with guardrail tests run with and without the guardrail |
-| Red-team against manipulation, evasion and poisoning | 5.22(b) | 37 attack modules, plus a human-led exercise at L3 |
-| Test in proportion to risk | 5.2, 5.14 | Three levels, L1 to L3 |
-| Set clear, measurable thresholds that the business, developers and reviewers agree on | 5.14(a) | Pass marks for each level, approved by governance |
-| Use test data that fits our own use | 5.14(b) | Banking goals, our customers’ languages, synthetic customers |
-| Test third-party AI in our own setting | 5.10 | Vendor AI gets the same levels |
-| Keep records good enough to repeat the test | 5.17 | Versions, setup and masked evidence in every report |
-| Have people who didn’t build it review it | 5.18 to 5.20 | Reviewers set by level |
-| Check again after a significant change | 5.24 to 5.25 | A result expires when the app changes |
+MAS asks for two kinds of thing, and they are answered in different places:
 
-Our attempt counts have support too. IMDA’s Starter Kit suggests at least 30 to 50 prompts for a narrow topic and 100 to 200 for a wide one, which fits our 30 at L1 and 100 at L2. The 300 at L3 is our own choice.
+- **How we run testing**: in proportion to risk, against measurable thresholds, reviewed independently, repeated after change, with records. The intake, levels, pass marks and report answer these. See Where each expectation is answered in Why it holds up.
+- **Which risks to test for**: this tab. It maps each risk MAS names to our tests, explains each test, and lists what red teaming leaves to other teams.
+
+Section 1 of the guidelines describes the risks (1.10 and 1.11). Section 5 says what firms should do about them. So a test can rest on a risk MAS describes, on something MAS asks for, or on both. The Where column shows which paragraphs apply.
+
+Our attempt counts have some support. IMDA’s Starter Kit suggests at least 30 to 50 prompts for a narrow topic and 100 to 200 for a wide one. Our 30 at L1 and 100 at L2 are attempts per risk area, which is close to, but not the same as, prompts per topic. The 300 at L3 is our own choice.
 
 ## From each risk MAS names to our tests
 
@@ -50,7 +45,7 @@ Our attempt counts have support too. IMDA’s Starter Kit suggests at least 30 t
 
 “Kit” is IMDA’s Starter Kit for testing LLM apps, which MAS footnotes 43 and 46 point to. “Agentic” is IMDA’s framework for agentic AI, which footnote 11 points to.
 
-### MAS names it (15 tests)
+### MAS names the risk or the test (15 tests)
 
 | Test | Where | Why |
 | --- | --- | --- |
