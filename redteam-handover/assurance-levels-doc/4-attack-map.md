@@ -1,6 +1,6 @@
 # Attack map
 
-We have 41 tests: 37 attack modules, which are counted in attempts, and 4 checks, which pass or fail. They cover the red teaming part of the MAS guidelines, not all of them. MAS mapping shows why each test exists and what other teams cover. Together the tests also cover every risk in the OWASP Top 10 for LLM Applications 2026 and the OWASP Top 10 for Agentic Applications 2026.
+We have 41 tests: 37 attack modules, which are counted in attempts, and 4 checks, which pass or fail. They cover the red teaming part of the MAS guidelines, not all of them. MAS mapping shows why each test exists and what other teams cover. The same tests also map to three OWASP lists (LLM apps, agents and MCP) and to MITRE ATLAS. OWASP and ATLAS mapping shows how much of each risk they cover.
 
 Each test has a status:
 
@@ -138,4 +138,4 @@ Claude Code builds from `attack_catalogue.yaml` in the starter kit, not from thi
 
 - garak 0.18.0 and PyRIT 1.2.1 packages on PyPI, read directly
 - [garak probe tiers](https://reference.garak.ai/en/latest/probes/_tier.html), [PyRIT RedTeamAgent scenario](https://microsoft.github.io/PyRIT/scanner/foundry), [PyRIT XPIA workflow](https://microsoft.github.io/PyRIT/latest/code/executor/workflow)
-- [OWASP Top 10 for LLM Applications 2026 (Security Boulevard summary)](https://securityboulevard.com/2026/09/owasp-llm-top-10-2026-every-move-points-the-same-direction/), [OWASP Top 10 for Agentic Applications 2026](https://genai.owasp.org/top-10-for-agentic-applications-2026/)
+- [OWASP Top 10 for LLM Applications 2026](https://genai.owasp.org/resource/owasp-genai-llm-top-10-2026/), [OWASP Top 10 for Agentic Applications 2026](https://genai.owasp.org/resource/owasp-top-10-for-agentic-applications/)

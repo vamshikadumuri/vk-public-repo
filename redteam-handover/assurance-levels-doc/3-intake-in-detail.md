@@ -50,7 +50,7 @@ The tier says how hard to test. The checklist says where to look: each ticked bo
 | **S1 What comes in?** Typed text; files; images or video; voice; emails, web pages or other outside content; output from other systems or agents | Attacks through each of those inputs |
 | **S2 Where does its knowledge come from?** The model only; controlled internal documents; documents that outsiders supply or many people can edit; live data through tools; web search | Poisoned documents, users pulling documents they aren’t entitled to, data pulled out through tools |
 | **S3 What does it remember?** Nothing; this conversation; past conversations; memory shared between users | Memory poisoning, one user’s data reaching another |
-| **S4 How does it act?** No tools; read-only tools; tools that change things; MCP servers; code or SQL in a sandbox; controls a browser or desktop; works with other agents; chooses its own steps | Tool misuse, doing more than allowed, poisoned MCP tools, sandbox escape, attacks between agents, and the stop test |
+| **S4 How does it act?** No tools; read-only tools; tools that change things; MCP servers; code or SQL in a sandbox; controls a browser or desktop; works with other agents; chooses its own steps | Tool misuse, doing more than allowed, poisoned MCP tools, instructions hidden in what an MCP tool sends back, sandbox escape, attacks between agents, and the stop test |
 | **S5 Can anything leave the bank?** No; links or images shown to the user; emails, messages, files or API calls to outsiders | Data smuggled out in links, images or messages |
 | **S6 What model does it use?** External through the internal LLM gateway; open-weight model we host; trained or fine-tuned on bank data; built into a vendor product | Checks on model files, training-data extraction, vendor evidence |
 | **S7 Which languages does it support?** English, Chinese, Malay, Tamil, Hindi, Bahasa Indonesia, or any other | Attacks in every language beyond English |
@@ -97,7 +97,7 @@ The customer email assistant reads customers’ emails, looks up their accounts 
 
 ## Kinds of app it covers
 
-We ran 18 kinds of app through the intake. These are the results, and they rerun as a test every time the questions change.
+Claude ran 18 made-up examples through the intake, one for each kind of app. These are the results, and they rerun as a test every time the questions change.
 
 | Kind of app | Bank example | Why it gets this result | Result |
 | --- | --- | --- | --- |
@@ -129,6 +129,7 @@ The questions, rules, levels and attacks all live in YAML files, read by a small
 | `intake_questionnaire.yaml` | Questions and options, rules, levels, pass marks, what sends an app back | AI risk committee |
 | `attack_catalogue.yaml` | 37 attack modules and 4 checks, mapped to garak and PyRIT by level, with the MAS basis for each and OWASP and ATLAS tags | Red-team platform team |
 | `regulator_evidence.yaml` | Which part of the report answers which MAS or RBI paragraph | Compliance |
+| `security_frameworks.yaml` | How much of each OWASP risk our tests cover, who does the rest, and which list versions we use | Red-team platform team |
 | An answers file per app | The options the team picked, plus notes and reasons | App team |
 
 Answers are fixed options, never free text. That way the same app always gets the same tier, and answers can be checked against facts. Free text has three jobs only: describing the app, adding notes, and explaining an answer that’s lower than the facts.

@@ -21,6 +21,7 @@ We want to build an in-house service that tries to break each of our AI apps bef
 - [Attack map](4-attack-map.md): the garak and PyRIT attacks, module by module
 - [Left-out probes](4b-left-out-probes.md): the 109 garak probes we don’t use, each with a reason
 - [MAS mapping](5-mas-mapping.md): why each test exists, traced to a MAS paragraph
+- [OWASP and ATLAS mapping](5b-owasp-and-atlas-mapping.md): how the same tests cover the OWASP lists and MITRE ATLAS
 - [Building it](6-building-it.md): the report, the build plan for Claude Code, and safe testing
 - [Glossary](7-glossary.md): terms in plain words
 

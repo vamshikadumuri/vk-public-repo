@@ -38,5 +38,7 @@ Plain-language meanings of the terms used in this proposal.
 | Agent | An AI that can take actions by calling tools, not just answer |
 | MCP | Model Context Protocol, a standard way to connect tools to an agent |
 | A2A | Agent-to-agent: agents sending tasks and results to each other |
+| OWASP Top 10 | Short lists of the biggest security risks, written by a non-profit security community. We use three: LLM apps, agents and MCP |
+| MITRE ATLAS | A public catalogue of how attackers target AI systems. Each technique has a code, such as AML.T0070 for poisoned documents |
 | Risk materiality | MAS’s term for how significant an AI use’s risk is, judged on impact, complexity and reliance |
 | Claude Code | Anthropic’s coding assistant that works in a code repository and the command line; we use it to build the pipeline and write report summaries |
